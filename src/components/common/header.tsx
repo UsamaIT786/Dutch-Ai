@@ -6,10 +6,10 @@ import React from "react";
 import { DashboardSidebarNav } from "../dashboard/sidebar-nav";
 import { UserNav } from "./user-nav";
 
-export function Header({ user }: { user?: string, children?: React.ReactNode }) {
+export function Header({ user }: { user?: string }) {
   return (
     <header className="px-4 lg:px-6 h-16 flex items-center border-b sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2 sm:gap-4">
         <div className="sm:hidden">
           <DashboardSidebarNav />
         </div>
@@ -19,7 +19,7 @@ export function Header({ user }: { user?: string, children?: React.ReactNode }) 
           <span className="sm:hidden">Dutch AI</span>
         </Link>
       </div>
-      <nav className="ml-auto flex gap-4 sm:gap-6 items-center">
+      <nav className="ml-auto flex gap-2 sm:gap-4 items-center">
         {!user ? (
           <>
             <Button variant="ghost" asChild>
@@ -30,14 +30,14 @@ export function Header({ user }: { user?: string, children?: React.ReactNode }) 
             </Button>
           </>
         ) : (
-          <>
+          <div className="hidden sm:flex sm:gap-4">
             <Button variant="ghost" asChild>
                 <Link href="/assistant">Assistant</Link>
             </Button>
             <Button variant="ghost" asChild>
                 <Link href="/dashboard">Dashboard</Link>
             </Button>
-          </>
+          </div>
         )}
         <ThemeToggle />
         <UserNav userEmail={user} />

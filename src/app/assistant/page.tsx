@@ -88,9 +88,9 @@ export default function AssistantPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
-      <div className="flex-1 grid md:grid-cols-[1fr_300px] gap-6 p-6 overflow-hidden">
+      <div className="flex-1 md:grid md:grid-cols-[1fr_300px] gap-6 p-6 overflow-y-auto md:overflow-hidden">
         {/* Main Content */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 h-full">
           <Card className="flex-1 flex flex-col rounded-2xl shadow-lg overflow-hidden">
             <CardHeader>
               <CardTitle className="font-headline">Live Transcript</CardTitle>
@@ -128,7 +128,7 @@ export default function AssistantPage() {
         </div>
 
         {/* Side Panel */}
-        <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6 mt-6 md:mt-0">
           <Card className="rounded-2xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-lg font-headline">Controls</CardTitle>
