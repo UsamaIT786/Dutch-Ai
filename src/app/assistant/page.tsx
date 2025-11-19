@@ -31,7 +31,8 @@ export default function AssistantPage() {
   const [isListening, setIsListening] = useState(false);
   const [conversationActive, setConversationActive] = useState(false);
   const [duration, setDuration] = useState(0);
-  const [transcript, setTranscript] = useState<TranscriptMessage[]>(initialTranscript);
+  const [liveTranscript, setLiveTranscript] = useState<TranscriptMessage[]>([]);
+  const [chatTranscript, setChatTranscript] = useState<TranscriptMessage[]>(initialTranscript);
   const [inputText, setInputText] = useState("");
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
@@ -53,7 +54,7 @@ export default function AssistantPage() {
             viewport.scrollTop = viewport.scrollHeight;
         }
     }
-  }, [transcript]);
+  }, [liveTranscript, chatTranscript, conversationActive]);
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
@@ -66,7 +67,7 @@ export default function AssistantPage() {
       // Start a new conversation
       setConversationActive(true);
       setIsListening(true);
-      setTranscript([]);
+      setLiveTranscript([]);
       setDuration(0);
     } else {
       // Pause/resume listening within the active conversation
@@ -77,38 +78,35 @@ export default function AssistantPage() {
   const stopConversation = () => {
     setConversationActive(false);
     setIsListening(false);
-    setTranscript(initialTranscript); // Reset to placeholder
+    setLiveTranscript([]); 
+    setDuration(0);
   }
   
   const handleSendMessage = (e: FormEvent) => {
     e.preventDefault();
     if (inputText.trim() === "") return;
     
-    // If conversation is not active, start it.
-    if (!conversationActive) {
-        setConversationActive(true);
-        setIsListening(true);
-        setTranscript([]);
-        setDuration(0);
-    }
-
     const newUserMessage: TranscriptMessage = { sender: "user", text: inputText };
-    setTranscript(prev => [...prev, newUserMessage]);
+    setChatTranscript(prev => [...prev, newUserMessage]);
     setInputText("");
 
     // Simulate AI response
     setTimeout(() => {
-      const aiResponse: TranscriptMessage = { sender: "ai", text: "Dit is een gesimuleerd antwoord." };
-      setTranscript(prev => [...prev, aiResponse]);
+      const aiResponse: TranscriptMessage = { sender: "ai", text: "Dit is een gesimuleerd tekst-antwoord." };
+      setChatTranscript(prev => [...prev, aiResponse]);
     }, 1000);
   };
   
   const handleClearChat = () => {
     if(conversationActive) {
-        setTranscript([]);
+        setLiveTranscript([]);
+    } else {
+        setChatTranscript([]);
     }
   }
 
+  const currentTranscript = conversationActive ? liveTranscript : chatTranscript;
+  
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
       <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 p-4 sm:p-6 overflow-y-auto">
@@ -121,9 +119,15 @@ export default function AssistantPage() {
             <CardContent className="flex-1 flex flex-col p-0">
               <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
                 <div className="space-y-4">
-                  {transcript.map((msg, index) => (
+                  {currentTranscript.map((msg, index) => (
                     <TranscriptBubble key={index} sender={msg.sender} text={msg.text} />
                   ))}
+                  {currentTranscript.length === 0 && !conversationActive && (
+                     <div className="text-center text-muted-foreground pt-12">
+                        <p>Your text chat history will appear here.</p>
+                        <p>Or click the microphone to start a voice conversation.</p>
+                    </div>
+                  )}
                 </div>
               </ScrollArea>
               <Separator />
@@ -134,13 +138,10 @@ export default function AssistantPage() {
                       className="flex-1"
                       value={inputText}
                       onChange={(e) => setInputText(e.target.value)}
+                      disabled={conversationActive}
                     />
-                    <Button type="submit" size="icon">
+                    <Button type="submit" size="icon" disabled={conversationActive}>
                       <Send className="h-4 w-4" />
-                    </Button>
-                    <Button onClick={handleClearChat} disabled={!conversationActive || transcript.length === 0} variant="outline" size="icon">
-                        <Trash2 className="h-4 w-4" />
-                        <span className="sr-only">Clear Chat</span>
                     </Button>
                   </form>
                 <div className="flex items-center justify-center pt-4">
@@ -161,6 +162,10 @@ export default function AssistantPage() {
               <CardTitle className="text-lg font-headline">Controls</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
+               <Button onClick={handleClearChat} disabled={currentTranscript.length === 0} variant="outline" className="w-full">
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    Clear Chat
+                </Button>
               <Button onClick={stopConversation} disabled={!conversationActive} variant="destructive" className="w-full">
                 Stop Conversation
               </Button>
