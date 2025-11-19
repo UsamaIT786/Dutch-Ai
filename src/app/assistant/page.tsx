@@ -63,9 +63,10 @@ export default function AssistantPage() {
   };
 
   const handleToggleConversation = () => {
-    setConversationActive(!conversationActive);
-    setIsListening(!conversationActive);
-    if (!conversationActive) {
+    const willBeActive = !conversationActive;
+    setConversationActive(willBeActive);
+    setIsListening(willBeActive);
+    if (willBeActive) {
       setTranscript([]);
     } else {
       setTranscript(initialTranscript);
@@ -119,7 +120,7 @@ export default function AssistantPage() {
                   </form>
                 <div className="flex items-center justify-center pt-4">
                   <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                    <MicButton isListening={isListening} onToggle={() => setIsListening(!isListening)} />
+                    <MicButton isListening={isListening} onToggle={handleToggleConversation} />
                   </motion.div>
                 </div>
                 {isListening && <Waveform />}
@@ -135,11 +136,7 @@ export default function AssistantPage() {
               <CardTitle className="text-lg font-headline">Controls</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Button onClick={handleToggleConversation} className="w-full" size="lg">
-                  {conversationActive ? "Stop Conversation" : "Start Conversation"}
-                </Button>
-              </motion.div>
+               <p className="text-sm text-muted-foreground text-center">Click the microphone to start or stop the conversation.</p>
               <VoiceProfileSelector />
             </CardContent>
           </Card>
