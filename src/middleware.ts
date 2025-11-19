@@ -5,13 +5,13 @@ export function middleware(request: NextRequest) {
   const userCookie = request.cookies.get('user')
   const { pathname } = request.nextUrl
  
-  // If user is not logged in and is not trying to access login/signup,
+  // If user is not logged in and is trying to access a protected route,
   // redirect them to the login page.
-  if (!userCookie && !['/login', '/signup'].includes(pathname)) {
+  if (!userCookie && !['/login', '/signup', '/'].includes(pathname)) {
     return NextResponse.redirect(new URL('/login', request.url))
   }
  
-  // If user is logged in and tries to access login/signup,
+  // If user is logged in and tries to access login, signup, or the root page,
   // redirect them to the dashboard.
   if (userCookie && ['/login', '/signup', '/'].includes(pathname)) {
     return NextResponse.redirect(new URL('/dashboard', request.url))
