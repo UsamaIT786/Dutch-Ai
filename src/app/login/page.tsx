@@ -32,6 +32,17 @@ export default function LoginPage() {
     // Client-side validation
     const users = JSON.parse(localStorage.getItem("users") || "{}");
 
+    // Check if user exists
+    if (!users[email]) {
+        toast({
+            variant: "destructive",
+            title: "Login Failed",
+            description: "No account found with this email. Please create an account first.",
+        });
+        return;
+    }
+
+    // Check if password is correct
     if (users[email] === password) {
       const result = await setAuthCookie(email);
       if(result.success) {
