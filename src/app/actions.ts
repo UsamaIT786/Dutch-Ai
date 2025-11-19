@@ -1,13 +1,11 @@
-// This file is empty because the user's instructions specified to not generate any backend code.
-// The AI flow is provided but the action to call it is part of the "backend" logic which is out of scope.
-// When connecting to a real backend, this file would contain the server action to call `adjustAndPreviewVoice`.
-
 "use server";
 
 import {
   adjustAndPreviewVoice,
   type AdjustAndPreviewVoiceInput,
 } from "@/ai/flows/dynamic-tone-adjustment";
+import { cookies } from "next/headers";
+import { users } from "@/lib/data";
 
 export async function adjustAndPreviewVoiceAction(
   input: AdjustAndPreviewVoiceInput
@@ -20,4 +18,25 @@ export async function adjustAndPreviewVoiceAction(
     const errorMessage = error instanceof Error ? error.message : "An unknown error occurred.";
     return { success: false, error: errorMessage };
   }
+}
+
+// Mock auth functions - in a real app, use a database
+export async function signUpAction(email: string, pass: string) {
+  if (users[email]) {
+    return { success: false, error: "An account with this email already exists." };
+  }
+  users[email] = pass;
+  return { success: true };
+};
+
+export async function signInAction(email: string, pass: string) {
+  if (users[email] === pass) {
+    cookies().set("user", email, { httpOnly: true });
+    return { success: true };
+  }
+  return { success: false, error: "Invalid credentials" };
+};
+
+export async function logoutAction() {
+    cookies().delete("user");
 }

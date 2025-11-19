@@ -9,25 +9,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { LogOut, User as UserIcon } from "lucide-react";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState, useEffect } from "react";
+import { logoutAction } from "@/app/actions";
 
-export function UserNav() {
-  const [userEmail, setUserEmail] = useState<string | null>(null);
+export function UserNav({ userEmail }: { userEmail: string | undefined }) {
   const router = useRouter();
 
-  useEffect(() => {
-    // This effect runs only on the client
-    const email = localStorage.getItem("user");
-    setUserEmail(email);
-  }, []);
-
-  const handleLogout = () => {
-    localStorage.removeItem("user");
-    setUserEmail(null);
+  const handleLogout = async () => {
+    await logoutAction();
     router.push("/login");
+    router.refresh();
   };
 
   if (!userEmail) {

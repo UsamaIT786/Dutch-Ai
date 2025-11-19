@@ -9,16 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { BotMessageSquare } from "lucide-react";
-
-// Mock auth functions
-const signIn = async (email: string, pass: string) => {
-  if (localStorage.getItem(email) === pass) {
-    localStorage.setItem("user", email);
-    return { user: { email } };
-  }
-  throw new Error("Invalid credentials");
-};
-
+import { signInAction } from "../actions";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -28,18 +19,20 @@ export default function LoginPage() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      await signIn(email, password);
-      toast({
+    const result = await signInAction(email, password);
+
+    if (result.success) {
+       toast({
         title: "Login Successful",
         description: "Welcome back!",
       });
       router.push("/dashboard");
-    } catch (error: any) {
+      router.refresh();
+    } else {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: error.message,
+        description: result.error,
       });
     }
   };

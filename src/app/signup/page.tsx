@@ -15,15 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { BotMessageSquare } from "lucide-react";
-
-// Mock auth functions
-const signUp = async (email: string, pass: string) => {
-  if (localStorage.getItem(email)) {
-    throw new Error("An account with this email already exists.");
-  }
-  localStorage.setItem(email, pass);
-  return { user: { email } };
-};
+import { signUpAction } from "../actions";
 
 
 export default function SignupPage() {
@@ -34,18 +26,18 @@ export default function SignupPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    try {
-      await signUp(email, password);
+    const result = await signUpAction(email, password);
+    if (result.success) {
       toast({
         title: "Account Created",
         description: "You can now sign in with your new account.",
       });
       router.push("/login");
-    } catch (error: any) {
+    } else {
       toast({
         variant: "destructive",
         title: "Sign Up Failed",
-        description: error.message,
+        description: result.error,
       });
     }
   };

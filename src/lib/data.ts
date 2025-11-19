@@ -1,3 +1,8 @@
+// In-memory user store for mock authentication
+export const users: Record<string, string> = {
+    "user@example.com": "password123"
+};
+
 export const calls = [
   {
     id: "1",
