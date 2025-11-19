@@ -1,13 +1,11 @@
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimatedMicrophone } from "@/components/landing/animated-microphone";
-import { Header } from "@/components/common/header";
 import { ArrowRight, BotMessageSquare, LayoutDashboard } from "lucide-react";
 
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen">
-      <Header />
       <main className="flex-1">
         <section className="w-full py-20 md:py-32 lg:py-40 xl:py-48">
           <div className="container px-4 md:px-6">

@@ -1,6 +1,5 @@
 "use client";
 
-import { Header } from "@/components/common/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -88,8 +87,7 @@ export default function AssistantPage() {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-background">
-      <Header />
+    <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
       <div className="flex-1 grid md:grid-cols-[1fr_300px] gap-6 p-6 overflow-hidden">
         {/* Main Content */}
         <div className="flex flex-col gap-6">

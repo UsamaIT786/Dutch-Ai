@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Providers } from "@/components/common/providers";
 import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
+import { Header } from "@/components/common/header";
+import { cookies } from "next/headers";
 
 export const metadata: Metadata = {
   title: "Dutch AI Voice Assistant",
@@ -13,6 +15,8 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const user = cookies().get("user")?.value;
+
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
@@ -24,6 +28,7 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased">
         <Providers>
+          <Header user={user} />
           {children}
           <Toaster />
         </Providers>
