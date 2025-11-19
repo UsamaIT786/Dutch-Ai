@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/common/theme-toggle";
@@ -10,7 +11,7 @@ export function Header({ user }: { user?: string }) {
   return (
     <header className="px-4 lg:px-6 h-16 flex items-center border-b sticky top-0 z-30 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="flex items-center gap-2 sm:gap-4">
-        <div className="sm:hidden">
+        <div className="lg:hidden">
           <DashboardSidebarNav />
         </div>
         <Link href="/" className="flex items-center justify-center font-bold font-headline text-lg">
@@ -30,7 +31,7 @@ export function Header({ user }: { user?: string }) {
             </Button>
           </>
         ) : (
-          <div className="hidden sm:flex sm:gap-4">
+          <div className="hidden sm:flex sm:items-center sm:gap-4">
             <Button variant="ghost" asChild>
                 <Link href="/assistant">Assistant</Link>
             </Button>

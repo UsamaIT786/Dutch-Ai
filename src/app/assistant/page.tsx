@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Button } from "@/components/ui/button";
@@ -88,7 +89,7 @@ export default function AssistantPage() {
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
-      <div className="flex-1 md:grid md:grid-cols-[1fr_300px] gap-6 p-6 overflow-y-auto md:overflow-hidden">
+      <div className="flex-1 md:grid md:grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 p-4 sm:p-6 overflow-y-auto">
         {/* Main Content */}
         <div className="flex flex-col gap-6 h-full">
           <Card className="flex-1 flex flex-col rounded-2xl shadow-lg overflow-hidden">
@@ -104,7 +105,7 @@ export default function AssistantPage() {
                 </div>
               </ScrollArea>
               <Separator />
-              <div className="p-6 bg-muted/50">
+              <div className="p-4 md:p-6 bg-muted/50">
                  <form onSubmit={handleSendMessage} className="flex gap-2">
                     <Input 
                       placeholder="Type a message..." 
@@ -128,7 +129,7 @@ export default function AssistantPage() {
         </div>
 
         {/* Side Panel */}
-        <div className="flex flex-col gap-6 mt-6 md:mt-0">
+        <div className="flex flex-col gap-6 mt-6 lg:mt-0">
           <Card className="rounded-2xl shadow-lg">
             <CardHeader>
               <CardTitle className="text-lg font-headline">Controls</CardTitle>

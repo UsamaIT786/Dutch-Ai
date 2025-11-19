@@ -1,5 +1,6 @@
+
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Activity, Phone, Users, Clock, User } from "lucide-react";
+import { Activity, Phone, Users, Clock } from "lucide-react";
 import { recentActivities } from "@/lib/data";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
@@ -10,7 +11,7 @@ export default function DashboardOverviewPage() {
             <h1 className="text-3xl font-bold tracking-tight font-headline">Overview</h1>
             <p className="text-muted-foreground">Welcome to your Dutch AI Voice Assistant dashboard.</p>
         </div>
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <Card className="rounded-2xl shadow-sm">
             <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
               <CardTitle className="text-sm font-medium">
@@ -71,11 +72,11 @@ export default function DashboardOverviewPage() {
                     {recentActivities.length > 0 ? (
                         <div className="space-y-4">
                             {recentActivities.map((activity) => (
-                                <div key={activity.id} className="flex items-center gap-4">
+                                <div key={activity.id} className="flex flex-wrap items-center gap-4">
                                     <Avatar className="h-9 w-9">
                                         <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
                                     </Avatar>
-                                    <div className="grid gap-1">
+                                    <div className="grid gap-1 flex-1">
                                         <p className="text-sm font-medium leading-none">
                                             {activity.action}
                                         </p>
@@ -83,7 +84,7 @@ export default function DashboardOverviewPage() {
                                            <span className="font-semibold">{activity.user.name}</span> {activity.details}
                                         </p>
                                     </div>
-                                    <div className="ml-auto text-sm text-muted-foreground">
+                                    <div className="ml-auto text-sm text-muted-foreground whitespace-nowrap">
                                         {activity.timestamp}
                                     </div>
                                 </div>

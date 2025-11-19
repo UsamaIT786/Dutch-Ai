@@ -1,7 +1,8 @@
+
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { AnimatedMicrophone } from "@/components/landing/animated-microphone";
-import { ArrowRight, BotMessageSquare, LayoutDashboard } from "lucide-react";
+import { ArrowRight, BotMessageSquare, LayoutDashboard, Zap, SlidersHorizontal, BarChart } from "lucide-react";
 
 export default function Home() {
   return (
@@ -9,8 +10,8 @@ export default function Home() {
       <main className="flex-1">
         <section className="w-full py-20 md:py-32 lg:py-40 xl:py-48">
           <div className="container px-4 md:px-6">
-            <div className="grid gap-6 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px]">
-              <div className="flex flex-col justify-center space-y-4">
+            <div className="grid gap-8 lg:grid-cols-[1fr_400px] lg:gap-12 xl:grid-cols-[1fr_600px] items-center">
+              <div className="flex flex-col justify-center space-y-6">
                 <div className="space-y-4">
                   <h1 className="font-headline text-4xl font-bold tracking-tighter sm:text-5xl xl:text-7xl/none">
                     Human-like Dutch AI Voice Assistant
@@ -34,7 +35,7 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div className="flex items-center justify-center">
+              <div className="hidden lg:flex items-center justify-center">
                  <AnimatedMicrophone />
               </div>
             </div>
@@ -53,20 +54,20 @@ export default function Home() {
               </div>
             </div>
             <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-3 lg:max-w-none mt-12">
-              <div className="grid gap-1 rounded-2xl p-6 bg-card shadow-sm hover:shadow-md transition-shadow">
+              <div className="grid gap-2 rounded-2xl p-6 bg-card shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
                 <h3 className="text-lg font-bold flex items-center gap-2"><BotMessageSquare className="text-primary"/>Real-time Conversation</h3>
                 <p className="text-sm text-muted-foreground">
                   Experience fluid, low-latency conversations with our state-of-the-art voice synthesis and recognition.
                 </p>
               </div>
-              <div className="grid gap-1 rounded-2xl p-6 bg-card shadow-sm hover:shadow-md transition-shadow">
-                <h3 className="text-lg font-bold">Custom Voice Profiles</h3>
+              <div className="grid gap-2 rounded-2xl p-6 bg-card shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                <h3 className="text-lg font-bold flex items-center gap-2"><SlidersHorizontal className="text-primary" />Custom Voice Profiles</h3>
                 <p className="text-sm text-muted-foreground">
                   Switch between a friendly lifestyle coach or a professional business assistant to match any scenario.
                 </p>
               </div>
-              <div className="grid gap-1 rounded-2xl p-6 bg-card shadow-sm hover:shadow-md transition-shadow">
-                <h3 className="text-lg font-bold">Powerful Dashboard</h3>
+              <div className="grid gap-2 rounded-2xl p-6 bg-card shadow-sm hover:shadow-lg transition-all duration-300 hover:-translate-y-2">
+                <h3 className="text-lg font-bold flex items-center gap-2"><Zap className="text-primary" />Powerful Dashboard</h3>
                 <p className="text-sm text-muted-foreground">
                   Monitor calls, analyze transcripts, and fine-tune your assistant's performance from one central hub.
                 </p>

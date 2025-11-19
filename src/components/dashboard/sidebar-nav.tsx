@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -56,7 +57,7 @@ function NavContent() {
                 href={item.href}
                 className={cn(
                   "flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:text-foreground md:h-8 md:w-8",
-                  (pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/dashboard"))
+                  (pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/dashboard" && item.href !== "/"))
                     ? "bg-accent text-accent-foreground"
                     : ""
                 )}
@@ -90,47 +91,52 @@ function NavContent() {
 
 export function DashboardSidebarNav() {
   const pathname = usePathname();
+  const isDashboard = pathname.startsWith('/dashboard');
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-10 hidden w-14 flex-col border-r bg-background sm:flex">
-        <NavContent />
-      </aside>
-      
-      <Sheet>
-        <SheetTrigger asChild>
-          <Button size="icon" variant="outline" className="sm:hidden">
-            <PanelLeft className="h-5 w-5" />
-            <span className="sr-only">Toggle Menu</span>
-          </Button>
-        </SheetTrigger>
-        <SheetContent side="left" className="sm:max-w-xs">
-          <SheetHeader>
-              <SheetTitle>
-                <Link href="/" className="flex items-center justify-center font-bold font-headline text-lg -ml-4">
-                  <BotMessageSquare className="h-6 w-6 mr-2 text-primary" />
-                  Dutch AI
-                </Link>
-              </SheetTitle>
-              <SheetDescription className="sr-only">Main navigation menu</SheetDescription>
-            </SheetHeader>
-          <nav className="grid gap-6 text-lg font-medium mt-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={cn(
-                  "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground",
-                  (pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/dashboard")) ? "text-foreground" : ""
-                )}
-              >
-                <item.icon className="h-5 w-5" />
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-        </SheetContent>
-      </Sheet>
+      {isDashboard && (
+        <>
+          <aside className="fixed inset-y-0 left-0 z-10 hidden sm:flex w-14 flex-col border-r bg-background">
+            <NavContent />
+          </aside>
+          
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button size="icon" variant="outline" className="sm:hidden fixed top-3 left-3 z-20">
+                <PanelLeft className="h-5 w-5" />
+                <span className="sr-only">Toggle Menu</span>
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="sm:max-w-xs">
+              <SheetHeader>
+                  <SheetTitle>
+                    <Link href="/" className="flex items-center justify-start font-bold font-headline text-lg">
+                      <BotMessageSquare className="h-6 w-6 mr-2 text-primary" />
+                      Dutch AI
+                    </Link>
+                  </SheetTitle>
+                  <SheetDescription className="sr-only">Main navigation menu</SheetDescription>
+                </SheetHeader>
+              <nav className="grid gap-6 text-lg font-medium mt-6">
+                {navItems.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={cn(
+                      "flex items-center gap-4 px-2.5 text-muted-foreground hover:text-foreground",
+                      (pathname === item.href || (pathname.startsWith(item.href) && item.href !== "/dashboard" && item.href !== "/")) ? "text-foreground" : ""
+                    )}
+                  >
+                    <item.icon className="h-5 w-5" />
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </SheetContent>
+          </Sheet>
+        </>
+      )}
     </>
   );
 }
