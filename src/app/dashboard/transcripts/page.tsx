@@ -14,7 +14,7 @@ export default function TranscriptsListPage() {
       <div className="space-y-4">
         {transcripts.map((transcript) => (
           <Card key={transcript.id} className="rounded-2xl shadow-sm">
-            <CardHeader className="grid grid-cols-[1fr_150px] items-start gap-4 space-y-0">
+            <CardHeader className="grid grid-cols-[1fr_auto] items-start gap-4 space-y-0">
                 <div className="space-y-1">
                     <CardTitle>Conversation with {transcript.caller.name}</CardTitle>
                     <CardDescription>
@@ -22,7 +22,7 @@ export default function TranscriptsListPage() {
                     </CardDescription>
                 </div>
                 <div className="flex items-center space-x-1 rounded-md text-secondary-foreground">
-                    <Button asChild variant="outline" className="ml-auto gap-1">
+                    <Button asChild className="ml-auto gap-1">
                         <Link href={`/dashboard/transcripts/${transcript.id}`}>
                             View Details <ArrowRight className="h-4 w-4" />
                         </Link>
