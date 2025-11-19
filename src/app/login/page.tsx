@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
@@ -19,6 +19,13 @@ export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
 
+  useEffect(() => {
+    const rememberedEmail = localStorage.getItem("remembered_email");
+    if (rememberedEmail) {
+      setEmail(rememberedEmail);
+    }
+  }, []);
+
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -28,6 +35,7 @@ export default function LoginPage() {
     if (users[email] === password) {
       const result = await setAuthCookie(email);
       if(result.success) {
+        localStorage.setItem("remembered_email", email);
         toast({
           title: "Login Successful",
           description: "Welcome back!",
