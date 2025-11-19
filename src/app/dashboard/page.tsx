@@ -1,5 +1,7 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Activity, Phone, Users, Clock } from "lucide-react";
+import { Activity, Phone, Users, Clock, User } from "lucide-react";
+import { recentActivities } from "@/lib/data";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 
 export default function DashboardOverviewPage() {
   return (
@@ -66,7 +68,30 @@ export default function DashboardOverviewPage() {
             <h2 className="text-2xl font-bold tracking-tight font-headline mb-4">Recent Activity</h2>
              <Card className="rounded-2xl shadow-sm">
                 <CardContent className="p-6">
-                    <p className="text-muted-foreground">No recent activity to display.</p>
+                    {recentActivities.length > 0 ? (
+                        <div className="space-y-4">
+                            {recentActivities.map((activity) => (
+                                <div key={activity.id} className="flex items-center gap-4">
+                                    <Avatar className="h-9 w-9">
+                                        <AvatarFallback>{activity.user.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div className="grid gap-1">
+                                        <p className="text-sm font-medium leading-none">
+                                            {activity.action}
+                                        </p>
+                                        <p className="text-sm text-muted-foreground">
+                                           <span className="font-semibold">{activity.user.name}</span> {activity.details}
+                                        </p>
+                                    </div>
+                                    <div className="ml-auto text-sm text-muted-foreground">
+                                        {activity.timestamp}
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    ) : (
+                         <p className="text-muted-foreground">No recent activity to display.</p>
+                    )}
                 </CardContent>
             </Card>
         </div>

@@ -4,6 +4,7 @@ import { ThemeToggle } from "@/components/common/theme-toggle";
 import { BotMessageSquare } from "lucide-react";
 import React from "react";
 import { DashboardSidebarNav } from "../dashboard/sidebar-nav";
+import { UserNav } from "./user-nav";
 
 export function Header({ children }: { children?: React.ReactNode }) {
   return (
@@ -27,6 +28,7 @@ export function Header({ children }: { children?: React.ReactNode }) {
             <Link href="/dashboard">Dashboard</Link>
         </Button>
         <ThemeToggle />
+        <UserNav />
       </nav>
     </header>
   );

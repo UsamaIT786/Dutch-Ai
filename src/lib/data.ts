@@ -64,7 +64,7 @@ export const transcripts = [
   },
 ];
 
-export const flows = [
+export let flows = [
     {
         id: "1",
         name: "Welcome & Onboarding",
@@ -88,5 +88,37 @@ export const flows = [
         triggers: 3,
         steps: 10,
         lastUpdated: "2024-05-21"
+    }
+];
+
+export type Activity = {
+    id: string;
+    user: { name: string; email: string };
+    action: string;
+    details: string;
+    timestamp: string;
+}
+
+export let recentActivities: Activity[] = [
+    {
+        id: "1",
+        user: { name: "Jan de Vries", email: "jan@example.com" },
+        action: "Used Assistant",
+        details: "Asked for lifestyle coaching.",
+        timestamp: "2 mins ago"
+    },
+    {
+        id: "2",
+        user: { name: "Annelies Bakker", email: "annelies@example.com" },
+        action: "Updated Flow",
+        details: "Modified 'Customer Support - Tier 1' flow.",
+        timestamp: "15 mins ago"
+    },
+     {
+        id: "3",
+        user: { name: "Pieter Jansen", email: "pieter@example.com" },
+        action: "Logged In",
+        details: "User signed in to the dashboard.",
+        timestamp: "1 hour ago"
     }
 ];
