@@ -6,10 +6,11 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
+import { motion } from "framer-motion";
 
 export function VoiceProfileSelector() {
   return (
-    <div className="grid w-full items-center gap-1.5">
+    <motion.div whileHover={{ scale: 1.05 }} className="grid w-full items-center gap-1.5">
       <Label htmlFor="voice-profile">Voice Profile</Label>
       <Select defaultValue="friendly">
         <SelectTrigger id="voice-profile">
@@ -20,6 +21,6 @@ export function VoiceProfileSelector() {
           <SelectItem value="professional">Professional & Business-Friendly</SelectItem>
         </SelectContent>
       </Select>
-    </div>
+    </motion.div>
   );
 }

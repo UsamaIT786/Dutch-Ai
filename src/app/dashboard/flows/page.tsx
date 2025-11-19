@@ -5,6 +5,17 @@ import { Button } from "@/components/ui/button";
 import { flows } from "@/lib/data";
 import { motion } from "framer-motion";
 import { PlusCircle, Bot, Zap } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 export default function ConversationFlowsPage() {
   const cardVariants = {
@@ -26,10 +37,39 @@ export default function ConversationFlowsPage() {
           <h1 className="text-3xl font-bold tracking-tight font-headline">Conversation Flows</h1>
           <p className="text-muted-foreground">Design and manage your AI's conversation logic.</p>
         </div>
-        <Button>
-          <PlusCircle className="mr-2 h-4 w-4" />
-          New Flow
-        </Button>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button>
+              <PlusCircle className="mr-2 h-4 w-4" />
+              New Flow
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="sm:max-w-[425px]">
+            <DialogHeader>
+              <DialogTitle>Create New Flow</DialogTitle>
+              <DialogDescription>
+                Give your new conversation flow a name and a description.
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 py-4">
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="name" className="text-right">
+                  Name
+                </Label>
+                <Input id="name" defaultValue="New Appointment Flow" className="col-span-3" />
+              </div>
+              <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="description" className="text-right">
+                  Description
+                </Label>
+                <Input id="description" defaultValue="A flow to handle new appointments." className="col-span-3" />
+              </div>
+            </div>
+            <DialogFooter>
+              <Button type="submit">Create Flow</Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {flows.map((flow, i) => (

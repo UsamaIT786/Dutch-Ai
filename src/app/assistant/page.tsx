@@ -12,6 +12,7 @@ import { Waveform } from "@/components/assistant/waveform";
 import { Badge } from "@/components/ui/badge";
 import { Timer, Wifi } from "lucide-react";
 import React, { useState, useEffect } from "react";
+import { motion } from "framer-motion";
 
 const sampleTranscript = [
   { sender: "user", text: "Hallo, ik wil graag een afspraak maken." },
@@ -83,9 +84,11 @@ export default function AssistantPage() {
               <CardTitle className="text-lg font-headline">Controls</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-              <Button onClick={handleToggleConversation} className="w-full" size="lg">
-                {conversationActive ? "Stop Conversation" : "Start Conversation"}
-              </Button>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button onClick={handleToggleConversation} className="w-full" size="lg">
+                  {conversationActive ? "Stop Conversation" : "Start Conversation"}
+                </Button>
+              </motion.div>
               <VoiceProfileSelector />
             </CardContent>
           </Card>
