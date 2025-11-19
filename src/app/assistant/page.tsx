@@ -138,6 +138,10 @@ export default function AssistantPage() {
                     <Button type="submit" size="icon">
                       <Send className="h-4 w-4" />
                     </Button>
+                    <Button onClick={handleClearChat} disabled={!conversationActive || transcript.length === 0} variant="outline" size="icon">
+                        <Trash2 className="h-4 w-4" />
+                        <span className="sr-only">Clear Chat</span>
+                    </Button>
                   </form>
                 <div className="flex items-center justify-center pt-4">
                   <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
@@ -159,10 +163,6 @@ export default function AssistantPage() {
             <CardContent className="space-y-4">
               <Button onClick={stopConversation} disabled={!conversationActive} variant="destructive" className="w-full">
                 Stop Conversation
-              </Button>
-               <Button onClick={handleClearChat} disabled={!conversationActive} variant="outline" className="w-full">
-                <Trash2 className="mr-2 h-4 w-4" />
-                Clear Chat
               </Button>
               <Separator />
               <p className="text-sm text-muted-foreground text-center">Click the microphone to start, pause, or resume the conversation.</p>
