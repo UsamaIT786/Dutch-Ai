@@ -16,7 +16,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { BotMessageSquare } from "lucide-react";
-import { signUpAction } from "../actions";
 
 
 export default function SignupPage() {
@@ -27,20 +26,27 @@ export default function SignupPage() {
 
   const handleSignUp = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await signUpAction(email, password);
-    if (result.success) {
-      toast({
+    
+    // Client-side user management
+    const users = JSON.parse(localStorage.getItem("users") || "{}");
+    
+    if (users[email]) {
+        toast({
+            variant: "destructive",
+            title: "Sign Up Failed",
+            description: "An account with this email already exists.",
+        });
+        return;
+    }
+
+    users[email] = password;
+    localStorage.setItem("users", JSON.stringify(users));
+
+    toast({
         title: "Account Created",
         description: "You can now sign in with your new account.",
-      });
-      router.push("/login");
-    } else {
-      toast({
-        variant: "destructive",
-        title: "Sign Up Failed",
-        description: result.error,
-      });
-    }
+    });
+    router.push("/login");
   };
 
   return (

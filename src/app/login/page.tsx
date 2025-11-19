@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { BotMessageSquare } from "lucide-react";
-import { signInAction } from "../actions";
+import { setAuthCookie } from "../actions";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
@@ -20,20 +20,31 @@ export default function LoginPage() {
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
-    const result = await signInAction(email, password);
+    
+    // Client-side validation
+    const users = JSON.parse(localStorage.getItem("users") || "{}");
 
-    if (result.success) {
-       toast({
-        title: "Login Successful",
-        description: "Welcome back!",
-      });
-      router.push("/dashboard");
-      router.refresh();
+    if (users[email] === password) {
+      const result = await setAuthCookie(email);
+      if(result.success) {
+        toast({
+          title: "Login Successful",
+          description: "Welcome back!",
+        });
+        router.push("/dashboard");
+        router.refresh();
+      } else {
+         toast({
+            variant: "destructive",
+            title: "Login Failed",
+            description: "Could not set session. Please try again.",
+        });
+      }
     } else {
       toast({
         variant: "destructive",
         title: "Login Failed",
-        description: result.error,
+        description: "Invalid credentials. Please check your email and password.",
       });
     }
   };
