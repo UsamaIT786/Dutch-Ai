@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/toaster";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Holla AI",
+  title: "Dutch AI Voice Assistant",
   description: "Human-like Dutch AI Voice Assistant",
 };
 

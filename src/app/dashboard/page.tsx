@@ -6,7 +6,7 @@ export default function DashboardOverviewPage() {
     <div className="space-y-8">
         <div>
             <h1 className="text-3xl font-bold tracking-tight font-headline">Overview</h1>
-            <p className="text-muted-foreground">Welcome to your Holla AI dashboard.</p>
+            <p className="text-muted-foreground">Welcome to your Dutch AI Voice Assistant dashboard.</p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
           <Card className="rounded-2xl shadow-sm">

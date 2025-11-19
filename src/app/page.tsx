@@ -78,7 +78,7 @@ export default function Home() {
         </section>
       </main>
       <footer className="flex items-center justify-center py-6 px-4 md:px-6 border-t">
-        <p className="text-xs text-muted-foreground">&copy; 2024 Holla AI. All rights reserved.</p>
+        <p className="text-xs text-muted-foreground">&copy; 2024 Dutch AI Voice Assistant. All rights reserved.</p>
       </footer>
     </div>
   );

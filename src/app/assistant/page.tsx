@@ -10,11 +10,17 @@ import { TranscriptBubble } from "@/components/assistant/transcript-bubble";
 import { VoiceProfileSelector } from "@/components/assistant/voice-profile-selector";
 import { Waveform } from "@/components/assistant/waveform";
 import { Badge } from "@/components/ui/badge";
-import { Timer, Wifi } from "lucide-react";
-import React, { useState, useEffect } from "react";
+import { Input } from "@/components/ui/input";
+import { Timer, Wifi, Send } from "lucide-react";
+import React, { useState, useEffect, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
 
-const sampleTranscript = [
+type TranscriptMessage = {
+  sender: "user" | "ai";
+  text: string;
+};
+
+const initialTranscript: TranscriptMessage[] = [
   { sender: "user", text: "Hallo, ik wil graag een afspraak maken." },
   { sender: "ai", text: "Natuurlijk, waarvoor wilt u een afspraak maken?" },
   { sender: "user", text: "Voor een lifestyle coaching sessie." },
@@ -25,6 +31,10 @@ export default function AssistantPage() {
   const [isListening, setIsListening] = useState(false);
   const [conversationActive, setConversationActive] = useState(false);
   const [duration, setDuration] = useState(0);
+  const [transcript, setTranscript] = useState<TranscriptMessage[]>(initialTranscript);
+  const [inputText, setInputText] = useState("");
+  const scrollAreaRef = useRef<HTMLDivElement>(null);
+
 
   useEffect(() => {
     let timer: NodeJS.Timeout;
@@ -36,6 +46,15 @@ export default function AssistantPage() {
     }
     return () => clearInterval(timer);
   }, [conversationActive]);
+  
+  useEffect(() => {
+    if (scrollAreaRef.current) {
+        const viewport = scrollAreaRef.current.querySelector('div[data-radix-scroll-area-viewport]');
+        if (viewport) {
+            viewport.scrollTop = viewport.scrollHeight;
+        }
+    }
+  }, [transcript]);
 
   const formatDuration = (seconds: number) => {
     const mins = Math.floor(seconds / 60).toString().padStart(2, '0');
@@ -46,6 +65,26 @@ export default function AssistantPage() {
   const handleToggleConversation = () => {
     setConversationActive(!conversationActive);
     setIsListening(!conversationActive);
+    if (!conversationActive) {
+      setTranscript([]);
+    } else {
+      setTranscript(initialTranscript);
+    }
+  };
+  
+  const handleSendMessage = (e: FormEvent) => {
+    e.preventDefault();
+    if (inputText.trim() === "") return;
+    
+    const newUserMessage: TranscriptMessage = { sender: "user", text: inputText };
+    setTranscript(prev => [...prev, newUserMessage]);
+    setInputText("");
+
+    // Simulate AI response
+    setTimeout(() => {
+      const aiResponse: TranscriptMessage = { sender: "ai", text: "Dit is een gesimuleerd antwoord." };
+      setTranscript(prev => [...prev, aiResponse]);
+    }, 1000);
   };
 
   return (
@@ -59,19 +98,32 @@ export default function AssistantPage() {
               <CardTitle className="font-headline">Live Transcript</CardTitle>
             </CardHeader>
             <CardContent className="flex-1 flex flex-col p-0">
-              <ScrollArea className="flex-1 p-6">
+              <ScrollArea className="flex-1 p-6" ref={scrollAreaRef}>
                 <div className="space-y-4">
-                  {sampleTranscript.map((msg, index) => (
+                  {transcript.map((msg, index) => (
                     <TranscriptBubble key={index} sender={msg.sender} text={msg.text} />
                   ))}
                 </div>
               </ScrollArea>
               <Separator />
               <div className="p-6 bg-muted/50">
-                {isListening && <Waveform />}
+                 <form onSubmit={handleSendMessage} className="flex gap-2">
+                    <Input 
+                      placeholder="Type a message..." 
+                      className="flex-1"
+                      value={inputText}
+                      onChange={(e) => setInputText(e.target.value)}
+                    />
+                    <Button type="submit" size="icon">
+                      <Send className="h-4 w-4" />
+                    </Button>
+                  </form>
                 <div className="flex items-center justify-center pt-4">
-                  <MicButton isListening={isListening} onToggle={() => setIsListening(!isListening)} />
+                  <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                    <MicButton isListening={isListening} onToggle={() => setIsListening(!isListening)} />
+                  </motion.div>
                 </div>
+                {isListening && <Waveform />}
               </div>
             </CardContent>
           </Card>
