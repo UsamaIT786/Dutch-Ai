@@ -32,6 +32,7 @@ import { cn } from "@/lib/utils";
 
 const navItems = [
   { href: "/dashboard", icon: LayoutDashboard, label: "Overview" },
+  { href: "/assistant", icon: BotMessageSquare, label: "Assistant" },
   { href: "/dashboard/calls", icon: Phone, label: "Active Calls" },
   { href: "/dashboard/transcripts", icon: FileText, label: "Transcripts" },
   { href: "/dashboard/flows", icon: Bot, label: "Conversation Flows" },
@@ -91,7 +92,7 @@ function NavContent() {
 
 export function DashboardSidebarNav() {
   const pathname = usePathname();
-  const isDashboard = pathname.startsWith('/dashboard');
+  const isDashboard = pathname.startsWith('/dashboard') || pathname === '/assistant';
 
   return (
     <>
@@ -140,3 +141,4 @@ export function DashboardSidebarNav() {
     </>
   );
 }
+
