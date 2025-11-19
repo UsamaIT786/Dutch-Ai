@@ -22,6 +22,9 @@ export async function adjustAndPreviewVoiceAction(
 
 // Mock auth functions - in a real app, use a database
 export async function signUpAction(email: string, pass: string) {
+  // This is a mock implementation. In a real app, this would be a database call.
+  // For demonstration, we'll just check against our in-memory object.
+  // Note: this won't persist across server restarts in a real environment.
   if (users[email]) {
     return { success: false, error: "An account with this email already exists." };
   }

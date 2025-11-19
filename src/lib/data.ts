@@ -1,5 +1,7 @@
 // In-memory user store for mock authentication
-export const users: Record<string, string> = {
+// We use 'let' to allow modification for the demo.
+// In a real serverless environment, this would need to be a database.
+export let users: Record<string, string> = {
     "user@example.com": "password123"
 };
 
