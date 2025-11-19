@@ -11,7 +11,7 @@ import { VoiceProfileSelector } from "@/components/assistant/voice-profile-selec
 import { Waveform } from "@/components/assistant/waveform";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
-import { Timer, Wifi, Send } from "lucide-react";
+import { Timer, Wifi, Send, Trash2 } from "lucide-react";
 import React, { useState, useEffect, useRef, FormEvent } from "react";
 import { motion } from "framer-motion";
 
@@ -39,7 +39,6 @@ export default function AssistantPage() {
   useEffect(() => {
     let timer: NodeJS.Timeout;
     if (conversationActive) {
-      setDuration(0);
       timer = setInterval(() => {
         setDuration((prev) => prev + 1);
       }, 1000);
@@ -62,21 +61,37 @@ export default function AssistantPage() {
     return `${mins}:${secs}`;
   };
 
-  const handleToggleConversation = () => {
-    const willBeActive = !conversationActive;
-    setConversationActive(willBeActive);
-    setIsListening(willBeActive);
-    if (willBeActive) {
+  const handleMicToggle = () => {
+    if (!conversationActive) {
+      // Start a new conversation
+      setConversationActive(true);
+      setIsListening(true);
       setTranscript([]);
+      setDuration(0);
     } else {
-      setTranscript(initialTranscript);
+      // Pause/resume listening within the active conversation
+      setIsListening(prev => !prev);
     }
   };
+
+  const stopConversation = () => {
+    setConversationActive(false);
+    setIsListening(false);
+    setTranscript(initialTranscript); // Reset to placeholder
+  }
   
   const handleSendMessage = (e: FormEvent) => {
     e.preventDefault();
     if (inputText.trim() === "") return;
     
+    // If conversation is not active, start it.
+    if (!conversationActive) {
+        setConversationActive(true);
+        setIsListening(true);
+        setTranscript([]);
+        setDuration(0);
+    }
+
     const newUserMessage: TranscriptMessage = { sender: "user", text: inputText };
     setTranscript(prev => [...prev, newUserMessage]);
     setInputText("");
@@ -87,10 +102,16 @@ export default function AssistantPage() {
       setTranscript(prev => [...prev, aiResponse]);
     }, 1000);
   };
+  
+  const handleClearChat = () => {
+    if(conversationActive) {
+        setTranscript([]);
+    }
+  }
 
   return (
     <div className="flex flex-col h-[calc(100vh-4rem)] bg-background">
-      <div className="flex-1 md:grid md:grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 p-4 sm:p-6 overflow-y-auto">
+      <div className="flex-1 grid grid-cols-1 lg:grid-cols-[1fr_350px] gap-6 p-4 sm:p-6 overflow-y-auto">
         {/* Main Content */}
         <div className="flex flex-col gap-6 h-full">
           <Card className="flex-1 flex flex-col rounded-2xl shadow-lg overflow-hidden">
@@ -120,7 +141,7 @@ export default function AssistantPage() {
                   </form>
                 <div className="flex items-center justify-center pt-4">
                   <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                    <MicButton isListening={isListening} onToggle={handleToggleConversation} />
+                    <MicButton isListening={isListening} onToggle={handleMicToggle} />
                   </motion.div>
                 </div>
                 {isListening && <Waveform />}
@@ -136,7 +157,15 @@ export default function AssistantPage() {
               <CardTitle className="text-lg font-headline">Controls</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-               <p className="text-sm text-muted-foreground text-center">Click the microphone to start or stop the conversation.</p>
+              <Button onClick={stopConversation} disabled={!conversationActive} variant="destructive" className="w-full">
+                Stop Conversation
+              </Button>
+               <Button onClick={handleClearChat} disabled={!conversationActive} variant="outline" className="w-full">
+                <Trash2 className="mr-2 h-4 w-4" />
+                Clear Chat
+              </Button>
+              <Separator />
+              <p className="text-sm text-muted-foreground text-center">Click the microphone to start, pause, or resume the conversation.</p>
               <VoiceProfileSelector />
             </CardContent>
           </Card>
@@ -147,8 +176,8 @@ export default function AssistantPage() {
             <CardContent className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Status</span>
-                <Badge variant={conversationActive ? "default" : "outline"} className={conversationActive ? "bg-green-500 text-white" : ""}>
-                  {conversationActive ? "Active" : "Idle"}
+                <Badge variant={conversationActive ? "default" : "outline"} className={conversationActive ? (isListening ? "bg-green-500 text-white" : "bg-yellow-500 text-white") : ""}>
+                  {conversationActive ? (isListening ? "Listening" : "Paused") : "Idle"}
                 </Badge>
               </div>
               <div className="flex items-center justify-between">
